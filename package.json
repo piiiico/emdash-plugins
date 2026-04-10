@@ -1,0 +1,28 @@
+{
+  "name": "@commit-eco/emdash-trust",
+  "version": "0.1.0",
+  "description": "Commit L4 Trust Gate for EmDash CMS",
+  "type": "module",
+  "main": "./dist/sandbox-entry.js",
+  "exports": {
+    ".": "./dist/sandbox-entry.js",
+    "./admin": "./dist/admin/index.js",
+    "./descriptor": "./dist/descriptor.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch"
+  },
+  "keywords": ["emdash", "commit", "trust", "l4", "agent-governance", "x402"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "emdash": ">=0.1.0"
+  },
+  "dependencies": {
+    "tsdown": "^0.21.7"
+  }
+}

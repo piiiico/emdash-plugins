@@ -1,0 +1,34 @@
+{
+  "name": "@commit-eco/emdash-publisher-profile",
+  "version": "0.1.0",
+  "description": "Publisher Trust Profile plugin for EmDash CMS — commitment-based trust signals for the site itself",
+  "type": "module",
+  "main": "./dist/sandbox-entry.js",
+  "exports": {
+    ".": "./dist/sandbox-entry.js",
+    "./admin": "./dist/admin/index.js",
+    "./descriptor": "./dist/descriptor.js",
+    "./astro/*": "./astro/*"
+  },
+  "scripts": {
+    "build": "tsc && tsc -p tsconfig.admin.json",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.admin.json --noEmit",
+    "dev": "tsc --watch",
+    "test": "bun test"
+  },
+  "keywords": [
+    "emdash",
+    "commit",
+    "publisher-trust",
+    "trust-profile",
+    "agent-governance",
+    "content-trust"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "emdash": ">=0.1.0"
+  }
+}

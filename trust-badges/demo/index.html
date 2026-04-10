@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commit Trust Badges — Demo</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: ui-serif, Georgia, "Times New Roman", serif;
+      background: #f9f7f4;
+      color: #1a1a1a;
+      line-height: 1.75;
+    }
+
+    /* Page chrome */
+    header {
+      background: #fff;
+      border-bottom: 1px solid #e5e5e5;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    header .site-name {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1a1a1a;
+      letter-spacing: -0.02em;
+    }
+    header .site-tagline {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.75rem;
+      color: #888;
+    }
+    header .commit-badge-notice {
+      margin-left: auto;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.72rem;
+      color: #555;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .commit-pill {
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #c8e6c9;
+      border-radius: 10px;
+      padding: 2px 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+    }
+
+    /* Article layout */
+    .page {
+      max-width: 740px;
+      margin: 48px auto 80px;
+      padding: 0 24px;
+    }
+
+    .article-meta {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.75rem;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #111;
+      margin-bottom: 12px;
+    }
+
+    .article-deck {
+      font-size: 1.15rem;
+      color: #444;
+      font-style: italic;
+      line-height: 1.55;
+      border-left: 3px solid #22c55e;
+      padding-left: 16px;
+      margin-bottom: 32px;
+    }
+
+    article {
+      font-size: 1.05rem;
+    }
+
+    article p {
+      margin-bottom: 1.35em;
+    }
+
+    article h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin: 2em 0 0.75em;
+      color: #111;
+    }
+
+    .byline {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.82rem;
+      color: #666;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e5e5e5;
+    }
+
+    /* Loading state */
+    .commit-loading {
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.75rem;
+      color: #888;
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .commit-loading-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse 1.2s ease-in-out infinite;
+    }
+    .commit-loading-dot:nth-child(2) { animation-delay: 0.2s; }
+    .commit-loading-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse {
+      0%, 80%, 100% { opacity: 0.3; transform: scale(0.8); }
+      40% { opacity: 1; transform: scale(1); }
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid #e5e5e5;
+      padding: 20px 24px;
+      text-align: center;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.75rem;
+      color: #aaa;
+    }
+    footer a { color: #22c55e; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="site-name">Norsk Næringsliv</div>
+    <div class="site-tagline">Uavhengig næringslivsdekning siden 2008</div>
+  </div>
+  <div class="commit-badge-notice">
+    <span class="commit-pill">● Commit</span>
+    Tillitsbadger aktivert — selskaper markert med tillitsscore
+  </div>
+</header>
+
+<div class="page">
+  <div class="article-meta">Energi &amp; Industri · 7. april 2026</div>
+  <h1>Norsk sokkel styrker sin posisjon — selskaper med milliardresultater melder om ny vekst</h1>
+  <p class="article-deck">
+    Til tross for et krevende globalt marked har norske energiselskaper levert rekordresultater i 2024.
+    Selskapene som har bygget tillit over tiår, skiller seg markant fra nykommerne.
+  </p>
+  <div class="byline">Av <strong>Ida Bergström</strong> · Oppdatert 07.04.2026 kl. 09.14</div>
+
+  <article>
+    <p>
+      Det norske næringslivet viste styrke i 2024. Ledende av alle er Equinor ASA,
+      som rapporterte inntekter på over 72 milliarder kroner og et nettoresultat på 8,1 milliarder.
+      Selskapet, grunnlagt i 1972, har over fem tiår bygget opp en operasjonell og finansiell
+      track record som svært få norske selskaper kan matche.
+    </p>
+
+    <p>
+      Leverandørindustrien følger etter. Aker Solutions AS leverte 51 milliarder kroner i omsetning
+      og et driftsresultat på 2,3 milliarder kroner for regnskapsåret 2024 — en sterk prestasjon
+      for et selskap med over 9 000 ansatte spredt over kontinentalsokkel og internasjonale markeder.
+      Selskapet er en sentral underleverandør til Equinor ASA og andre operatører på norsk sokkel.
+    </p>
+
+    <h2>Finanssektoren holder seg stabil</h2>
+
+    <p>
+      DNB ASA er Norges største finanskonsern og en av bærebjelkene i norsk økonomi.
+      Med over 50 år i markedet og en solid egenkapitalandel holder banken seg godt i
+      et krevende rentebilde. DNB ASA er også tungt eksponert mot sjømatnæringen, der de
+      er en av de viktigste finansieringspartnerne for eksportrettede selskaper.
+    </p>
+
+    <p>
+      Sjømatnæringen selv er en annen stor bidragsyter til norsk eksport.
+      Lerøy Seafood Group ASA er blant de ledende oppdrettsselskapene i verden,
+      med røtter tilbake til tidlig 1900-tall og en global distribusjon av norsk laks og
+      hvitfisk. Selskapet er børsnotert og har gjennom konsistent drift over lang tid
+      opparbeidet seg et solid rykte hos investorer og handelspartnere.
+    </p>
+
+    <h2>Industri og aluminium</h2>
+
+    <p>
+      Norsk Hydro ASA er et annet eksempel på et selskap som har navigert globale råvaremarkeder
+      med langsiktighet. Hydro opererer i aluminium, energi og resirkulering, og er en av de
+      store arbeidsgiver i Norge med fabrikker fra Karmøy til Sunndalsøra.
+      Norsk Hydro ASA har i de siste kvartalene tatt grep om kostnadssiden for å møte press
+      fra lavpriskonkurrenter i Asia.
+    </p>
+
+    <p>
+      Samlet maler disse selskapene et bilde av et norsk næringsliv som er fundert på reell
+      virksomhet, langsiktig tilstedeværelse og etterprøvbar track record — egenskaper som skiller
+      dem fra kortlevde aktører og gjør dem til stabile partnere for investorer og leverandører.
+    </p>
+
+    <h2>Hva betyr tillitsscorene?</h2>
+
+    <p>
+      Commit-badgene du ser i artikkelen er hentet direkte fra Commit Trust API, som analyserer
+      tre dimensjoner: <strong>levetid</strong> (temporal), <strong>finansiell helse</strong> og
+      <strong>operasjonell aktivitet</strong>. En samlet score over 80 indikerer et selskap med
+      dokumentert og etterprøvbar virksomhet over tid — ikke bare egenerklæringer.
+    </p>
+
+    <p>
+      Klikk på et badge for å se detaljert informasjon om det aktuelle selskapet,
+      inkludert antall ansatte, omsetning og Commit-signaler.
+    </p>
+  </article>
+
+  <div class="commit-loading" id="commit-loading">
+    <div class="commit-loading-dot"></div>
+    <div class="commit-loading-dot"></div>
+    <div class="commit-loading-dot"></div>
+    <span>Henter Commit-tillitsdata…</span>
+  </div>
+</div>
+
+<footer>
+  Tillitsdata levert av <a href="https://getcommit.dev" target="_blank">Commit</a> via EmDash Trust Badges-plugin.
+  Kildekode: <a href="https://github.com/hawkaa/commit-emdash-plugin" target="_blank">GitHub</a>.
+</footer>
+
+<script>
+/**
+ * Fetch bridge: intercepts badge-injector calls to /trust-badges/search
+ * and redirects them to the live Commit API at /api/business/search.
+ *
+ * The badge-injector sends:  GET {apiBase}/trust-badges/search?q=Name1&q=Name2
+ * The live API accepts:      GET /api/business/search?q=Name
+ * The live API returns:      { query, count, results: [ { name, signals, ... } ] }
+ * The badge-injector expects: { results: { "name1": badgeData, "name2": badgeData } }
+ */
+const COMMIT_API_BASE = "https://poc-backend.amdal-dev.workers.dev";
+
+const _originalFetch = window.fetch.bind(window);
+
+window.fetch = async function patchedFetch(input, init) {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+
+  if (url && url.includes("trust-badges/search")) {
+    const parsed = new URL(url, location.href);
+    const queries = parsed.searchParams.getAll("q");
+
+    // Fan out: one request per company name (API accepts single q at a time)
+    const fetchPromises = queries.map(async (q) => {
+      const apiUrl = `${COMMIT_API_BASE}/api/business/search?q=${encodeURIComponent(q)}`;
+      try {
+        const res = await _originalFetch(apiUrl);
+        if (!res.ok) return [q, null];
+        const data = await res.json();
+        // Take best match: first result
+        const match = data.results && data.results[0];
+        return [q, match || null];
+      } catch (err) {
+        console.warn("[Commit Demo] Fetch error for", q, err);
+        return [q, null];
+      }
+    });
+
+    const pairs = await Promise.all(fetchPromises);
+
+    // Build the results map keyed by lowercase query name
+    const results = {};
+    for (const [q, data] of pairs) {
+      if (data) {
+        results[q.toLowerCase()] = data;
+      }
+    }
+
+    // Return a fake Response with the expected shape
+    const body = JSON.stringify({ results });
+    return new Response(body, {
+      status: 200,
+      headers: { "Content-Type": "application/json" }
+    });
+  }
+
+  // All other fetches pass through normally
+  return _originalFetch(input, init);
+};
+
+// Hide loading indicator once badges are injected
+const _origInit = window.__commitBadgeInitDone;
+</script>
+
+<script type="module">
+// ── Commit Trust Badge Injector (adapted from dist/client/badge-injector.js) ──
+// Source: /workspace/commit-emdash-plugin/trust-badges/dist/client/badge-injector.js
+// Modification: removed export {} and set apiBase to point to demo intercept path.
+
+function getConfig() {
+  return {
+    apiBase: "https://poc-backend.amdal-dev.workers.dev/api/plugins",
+    minScore: 0,
+    selectors: "article, main, .prose, .content, [data-emdash-content]",
+  };
+}
+
+const LEGAL_ENTITY_RE = /(?:^|[\s,;:.(["«—–])\b([A-ZÆØÅ][A-ZÆØÅa-zæøå0-9&''\-]{1,25}(?:\s+[A-ZÆØÅ][A-ZÆØÅa-zæøå0-9&''\-]{1,25}){0,3}?)\s+(AS|ANS|DA|BA|SA|NUF|ASA|KF|IKS)\b/g;
+const LEGAL_ENTITY_PREFIXES = new Set([
+  "Vi", "De", "Han", "Hun", "Det", "Den", "En", "Et", "Om", "Og", "Er",
+  "For", "Fra", "Til", "Med", "Mot", "Som", "Av", "På", "I",
+]);
+const BUSINESS_KEYWORDS_STRICT = ["bar", "pub", "grill", "hotel", "cafe"];
+const BUSINESS_KEYWORDS_LOOSE = [
+  "restaurant", "restauranten", "kafé", "kafe", "café", "hotell", "bakeri",
+  "pizzeria", "sushi", "bistro", "kro", "spisested", "kjøkken", "matsenter",
+  "mathall", "bryggeri", "vinbar", "tapasbar", "ramen", "brasserie",
+];
+const ALL_KEYWORDS = [...BUSINESS_KEYWORDS_STRICT, ...BUSINESS_KEYWORDS_LOOSE];
+const KEYWORD_RE = new RegExp(`(?:${ALL_KEYWORDS.join("|")})\\s+([A-ZÆØÅ][A-ZÆØÅa-zæøå0-9\\s&''\\.\\-]{2,40}?)(?=[,\\.\\s!?\\n]|$)`, "gi");
+const FALSE_POSITIVES = new Set([
+  "Chart", "Section", "The", "This", "That", "It", "Its", "My", "Your",
+  "Our", "Their", "His", "Her", "There", "Here", "Now", "Then",
+  "Scene", "Culture", "Style", "Guide", "List", "Top", "Best",
+  "Options", "Places", "Spots", "Areas", "Types", "Ideas",
+]);
+
+function extractEntityNames(text) {
+  const names = new Map();
+  let m;
+  LEGAL_ENTITY_RE.lastIndex = 0;
+  while ((m = LEGAL_ENTITY_RE.exec(text)) !== null) {
+    const name = `${m[1]} ${m[2]}`.trim();
+    if (name.length > 3 && !LEGAL_ENTITY_PREFIXES.has(m[1]))
+      names.set(name.toLowerCase(), name);
+  }
+  KEYWORD_RE.lastIndex = 0;
+  while ((m = KEYWORD_RE.exec(text)) !== null) {
+    const kw = m[0].split(/\s/)[0].toLowerCase();
+    const name = m[1].trim();
+    if (name.length < 3 || !/[A-ZÆØÅ]/.test(name[0])) continue;
+    if (FALSE_POSITIVES.has(name)) continue;
+    const isStrict = BUSINESS_KEYWORDS_STRICT.includes(kw);
+    const hasNorwegian = /[æøåÆØÅ]/.test(name);
+    const isMultiWord = name.includes(" ");
+    if (!isStrict && !hasNorwegian && !isMultiWord) continue;
+    names.set(name.toLowerCase(), name);
+  }
+  return [...names.values()];
+}
+
+async function fetchBadges(apiBase, names) {
+  const params = names.map((n) => `q=${encodeURIComponent(n)}`).join("&");
+  const url = `${apiBase}/trust-badges/search?${params}`;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    return new Map(Object.entries(data.results));
+  } catch (err) {
+    console.warn("[Commit Badges] API error:", err);
+    return new Map();
+  }
+}
+
+function scoreColor(score) {
+  if (score >= 70) return "#22c55e";
+  if (score >= 40) return "#f59e0b";
+  return "#ef4444";
+}
+
+function formatRevenue(n) {
+  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1)}B NOK`;
+  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(0)}M NOK`;
+  if (n >= 1_000) return `${(n / 1_000).toFixed(0)}K NOK`;
+  return `${n} NOK`;
+}
+
+function escHtml(s) {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderBadgeHtml(data) {
+  const score = data.signals.overall;
+  const color = scoreColor(score);
+  const statusIcon = data.isActive ? "✓" : "✗";
+  const statusLabel = data.isActive ? "Aktiv" : "Inaktiv";
+  const tooltipLines = [
+    `<strong>${escHtml(data.name)}</strong>`,
+    `Org.nr: ${data.orgNumber}`,
+    `${statusIcon} ${statusLabel} · ${data.yearsOperating.toFixed(0)} år`,
+    data.employees ? `${data.employees.toLocaleString()} ansatte` : "",
+    data.location ? escHtml(data.location.split(",")[0] ?? data.location) : "",
+    ``,
+    `<span class="commit-signals">`,
+    `  ⏱ ${data.signals.temporal}/100 levetid`,
+    `  💰 ${data.signals.financial}/100 finansiell`,
+    `  ⚙ ${data.signals.operational}/100 operasjonell`,
+    `</span>`,
+    data.financials?.revenue
+      ? `Omsetning: ${formatRevenue(data.financials.revenue)}`
+      : "",
+  ].filter(Boolean);
+  const tooltip = tooltipLines.join("<br>");
+
+  return `<span class="commit-badge-wrap" data-commit-badge>
+    <span class="commit-badge" style="--commit-color:${color}" title="${escHtml(data.name)} — Tillitsscore: ${score}/100" aria-label="Commit tillitsscore ${score} av 100">
+      <svg class="commit-badge-icon" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+        <circle cx="5" cy="5" r="4" stroke="${color}" stroke-width="1.5"/>
+        <path d="M3 5.2l1.2 1.2L7 3.5" stroke="${color}" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <span class="commit-badge-score">${score}</span>
+    </span>
+    <span class="commit-badge-tooltip" role="tooltip">${tooltip}</span>
+  </span>`;
+}
+
+function injectBadges(container, badgeMap, minScore) {
+  const names = [...badgeMap.keys()].sort((a, b) => b.length - a.length);
+  if (names.length === 0) return;
+  const escaped = names.map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const pattern = new RegExp(`(${escaped.join("|")})`, "gi");
+
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+    acceptNode: (node) => {
+      const parent = node.parentElement;
+      if (!parent) return NodeFilter.FILTER_REJECT;
+      const tag = parent.tagName.toLowerCase();
+      if (tag === "script" || tag === "style" || tag === "noscript") return NodeFilter.FILTER_REJECT;
+      if (parent.closest("[data-commit-badge]")) return NodeFilter.FILTER_REJECT;
+      if (!pattern.test(node.textContent ?? "")) return NodeFilter.FILTER_SKIP;
+      pattern.lastIndex = 0;
+      return NodeFilter.FILTER_ACCEPT;
+    },
+  });
+
+  const nodesToProcess = [];
+  let node;
+  while ((node = walker.nextNode())) nodesToProcess.push(node);
+
+  for (const textNode of nodesToProcess) {
+    const text = textNode.textContent ?? "";
+    pattern.lastIndex = 0;
+    const parts = [];
+    let lastIndex = 0;
+    let match;
+    while ((match = pattern.exec(text)) !== null) {
+      const matchedText = match[0];
+      const badgeData = badgeMap.get(matchedText.toLowerCase());
+      if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
+      if (badgeData && badgeData.signals.overall >= minScore) {
+        const wrapper = document.createElement("span");
+        wrapper.setAttribute("data-commit-entity", matchedText);
+        wrapper.innerHTML = escHtml(matchedText) + renderBadgeHtml(badgeData);
+        parts.push(wrapper);
+      } else {
+        parts.push(matchedText);
+      }
+      lastIndex = match.index + matchedText.length;
+    }
+    if (parts.length === 0) continue;
+    if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+    const fragment = document.createDocumentFragment();
+    for (const part of parts) {
+      if (typeof part === "string") fragment.appendChild(document.createTextNode(part));
+      else fragment.appendChild(part);
+    }
+    textNode.parentNode?.replaceChild(fragment, textNode);
+  }
+}
+
+function injectStyles() {
+  if (document.getElementById("commit-badge-styles")) return;
+  const style = document.createElement("style");
+  style.id = "commit-badge-styles";
+  style.textContent = `
+    .commit-badge-wrap {
+      display: inline;
+      position: relative;
+    }
+    .commit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      margin-left: 3px;
+      padding: 1px 5px;
+      border-radius: 10px;
+      border: 1px solid var(--commit-color, #22c55e);
+      font-size: 0.7em;
+      font-family: ui-monospace, monospace;
+      font-weight: 600;
+      color: var(--commit-color, #22c55e);
+      background: color-mix(in srgb, var(--commit-color, #22c55e) 8%, transparent);
+      cursor: pointer;
+      vertical-align: middle;
+      line-height: 1.4;
+      white-space: nowrap;
+      transition: background 0.15s;
+    }
+    .commit-badge:hover {
+      background: color-mix(in srgb, var(--commit-color, #22c55e) 18%, transparent);
+    }
+    .commit-badge-icon { flex-shrink: 0; }
+    .commit-badge-score { font-variant-numeric: tabular-nums; }
+    .commit-badge-tooltip {
+      display: none;
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 0;
+      min-width: 200px;
+      max-width: 280px;
+      background: #1a1a2e;
+      color: #e2e8f0;
+      font-size: 0.75rem;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      font-weight: normal;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      z-index: 9999;
+      pointer-events: none;
+      white-space: normal;
+    }
+    .commit-badge-tooltip .commit-signals {
+      display: block;
+      margin-top: 4px;
+      opacity: 0.8;
+      font-size: 0.7rem;
+    }
+    .commit-badge-wrap:hover .commit-badge-tooltip,
+    .commit-badge-wrap:focus-within .commit-badge-tooltip {
+      display: block;
+    }
+    @media (prefers-color-scheme: light) {
+      .commit-badge-tooltip {
+        background: #fff;
+        color: #1a202c;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.15), 0 0 0 1px rgba(0,0,0,0.08);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .commit-badge { transition: none; }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+async function init() {
+  const config = getConfig();
+  const selectors = config.selectors.split(",").map((s) => s.trim()).filter(Boolean);
+  const containers = [];
+  for (const sel of selectors) {
+    try { containers.push(...document.querySelectorAll(sel)); }
+    catch { /* invalid selector */ }
+  }
+  if (containers.length === 0) return;
+
+  const allText = containers.map((c) => c.textContent ?? "").join("\n");
+  const entityNames = extractEntityNames(allText);
+  console.log("[Commit Badges] Detected entities:", entityNames);
+
+  if (entityNames.length === 0) {
+    document.getElementById("commit-loading")?.remove();
+    return;
+  }
+
+  injectStyles();
+
+  const BATCH_SIZE = 15;
+  const badgeMap = new Map();
+  for (let i = 0; i < entityNames.length; i += BATCH_SIZE) {
+    const batch = entityNames.slice(i, i + BATCH_SIZE);
+    const results = await fetchBadges(config.apiBase, batch);
+    for (const [name, data] of results) {
+      if (data) badgeMap.set(name.toLowerCase(), data);
+    }
+  }
+
+  // Remove loading indicator
+  document.getElementById("commit-loading")?.remove();
+
+  if (badgeMap.size === 0) {
+    console.warn("[Commit Badges] No badges returned.");
+    return;
+  }
+
+  console.log(`[Commit Badges] Injecting badges for: ${[...badgeMap.keys()].join(", ")}`);
+
+  for (const container of containers) {
+    injectBadges(container, badgeMap, config.minScore);
+  }
+}
+
+init();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+node_modules/
+.emdash-bundle-tmp/
+*.log
+bun.lockb

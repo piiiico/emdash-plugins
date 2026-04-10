@@ -1,0 +1,25 @@
+{
+  "name": "@commit-eco/emdash-trust-badges",
+  "version": "0.1.0",
+  "description": "Commit trust badges for businesses mentioned in EmDash CMS content",
+  "type": "module",
+  "main": "./dist/plugin.js",
+  "exports": {
+    ".": "./dist/plugin.js",
+    "./descriptor": "./dist/descriptor.js",
+    "./client": "./dist/client/badge-injector.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsc --watch"
+  },
+  "keywords": ["emdash", "commit", "trust", "badges", "norway", "norwegian", "l4", "cms"],
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "emdash": ">=0.1.0"
+  }
+}
